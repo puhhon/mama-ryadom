@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Мама рядом
 
-## Getting Started
+## Запуск проекта локально:
 
-First, run the development server:
+### Подготовка
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Скачать файлы проекта
+- Скачать node.js с [официального сайта](https://nodejs.org/en) (LTS) (после установки перезагрузить ПК)
+
+### Установка
+
+Открыть папку проекта в редакторе кода (VS code, Rider или др.), либо открыть консоль в корневой папке проекта.
+
+В терминале windows или терминале редактора кода прописать:
+
+``` Bash
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Зайти на сайт [Firebase console](https://console.firebase.google.com/), войти в аккаунт и создать новый проект, дать ему название (gemini и google analytics не обязательно добавлять). Далее:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```
+Add app -> Web
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Не ставить галочку firebase hosting. После этого появится поле с ключами для подключения к проекту. В корне проекта создать файл с именем `.env.local` и вставить туда следующее:
 
-## Learn More
+```
+NEXT_PUBLIC_FIREBASE_API_KEY=...  
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=...  
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=...  
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=...  
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=...  
+NEXT_PUBLIC_FIREBASE_APP_ID=...
+```
 
-To learn more about Next.js, take a look at the following resources:
+Вместо `...` вставить значения, выданные firebase (`API_KEY=AIzaSy...`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Далее в левом меню выбрать `Security - Authentication - Email\Password`. Активировать. Email link активировать не надо.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Сразу после этого: `Databases & Storage - Firestore - Create database - Standart edition - location eu (любой eu server, например: eur3) - Start in test mode`.
 
-## Deploy on Vercel
+### Запуск
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+В консоли проекта:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+``` Bash
+npm run dev
+```
+
+Теперь проект запущен. Посмотреть его можно по адресу [localhost:3000](http://localhost:3000/).
+
+Создание аутентификации и базы данных было необходимо для правильной работы проекта. Без этого страницы заполнения информации и главная страница не открывались бы, так как они проверяют текущего пользователя перед тем, как отобразить страницу. В противном случае будет вечная загрузка.

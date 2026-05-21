@@ -1,3 +1,4 @@
+/*
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -24,5 +25,37 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
+  );
+}
+*/
+
+import './globals.css';
+
+export const metadata = {
+  title: 'Мама рядом',
+  description: 'Сервис сопровождения беременности',
+};
+
+export default function RootLayout({ children }) {
+  return (
+      <html lang="ru">
+      <body className="bg-pink-50 text-gray-800 min-h-screen flex flex-col">
+
+      <main className="flex-1">
+        {children}
+      </main>
+
+      <footer className="bg-white border-t mt-10 p-4 text-sm text-gray-500 text-center">
+        <p>
+          Сервис носит информационный характер и не заменяет консультацию врача.
+        </p>
+
+        <p className="mt-1">
+          При ухудшении самочувствия необходимо обратиться за медицинской помощью.
+        </p>
+      </footer>
+
+      </body>
+      </html>
   );
 }
